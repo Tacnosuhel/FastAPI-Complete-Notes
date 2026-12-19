@@ -1,0 +1,6 @@
+URL -> /users/101?nitify=true
+---------------------------------------
+path         = /users/101
+Query        = ?nitify=true  , Query Parameter ? se start hota hai.
+
+request body = {"name":"Hello","Age":25}

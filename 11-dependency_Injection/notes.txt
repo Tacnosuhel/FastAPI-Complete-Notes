@@ -1,0 +1,35 @@
+Dependency Injection (DI) in FastAPI
+Meaning: Dependency Injection ka matlab hai kisi function ko required functionality ya resources externally provide karna, instead of function khud create kare.
+
+FastAPI mein Depends() use hota hai.
+
+--------- code Start
+from fastapi import FastAPI, Depends
+
+app = FastAPI()
+
+def get_db():
+    return "Database Connected"
+
+@app.get("/")
+def home(db = Depends(get_db)):
+    return {"message": db}
+
+Output:
+{
+    "message": "Database Connected"
+}
+---- Code End
+
+How it works?
+1. get_db() ek dependency function hai.
+2. Depends(get_db) FastAPI ko batata hai ki is function ko execute karo.
+3. Uska returned value db mein inject ho jayega.
+Why use Dependency Injection?
+- Code reusability
+- Database connection management
+- Authentication & authorization
+- Common logic ko reuse karna
+Remember:
+- Depends() → Dependency inject karne ke liye.
+- Dependency → Required functionality provide karne wala function/class.

@@ -1,0 +1,28 @@
+Pydantic model - Definition: Pydantic Model is used to define the structure and data types of request data and automatically validate incoming data.
+
+Example:
+from pydantic import BaseModel
+class User(BaseModel):    
+name: str    
+age: int
+
+
+Using in FastAPI:
+@app.post("/user")
+def create_user(user: User):
+  return user
+
+
+
+Input (JSON):
+{
+    "name": "Suhel",
+    "age": 22
+}
+
+
+Benefits:
+1. Data validation.
+2. Type checking.
+3. Automatic error handling.
+4. Converts valid JSON data into a Python object.

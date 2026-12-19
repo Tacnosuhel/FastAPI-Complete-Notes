@@ -1,0 +1,14 @@
+Response Model in FastAPI
+Definition: response_model is used to define and validate the structure of data returned by an API.
+
+-->> frontend ko utna dekho jitna zarurat hai 
+
+
+Benefits
+1. Validates response data.
+2. Filters unwanted fields.
+3. Defines response structure.
+4. Generates API documentation automatically.
+Remember:
+- BaseModel → Defines data structure.
+- response_model → Defines API response structure.

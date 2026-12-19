@@ -1,0 +1,64 @@
+SQLite ek lightweight, serverless database hai jo data ko ek single file (.db) mein store karta hai.
+
+FastAPI mein use:
+- Data permanently store karne ke liye.
+- Tables aur records manage karne ke liye.
+- SQL queries execute karne ke liye.
+- Separate database server ki zarurat nahi hoti.
+
+SQLite vs MySQL: SQLite simple aur lightweight hai; MySQL client-server database hai, jo larger multi-user applications mein useful hai.
+
+-->> Ye code SQLite database create karne aur usme users table banane ke liye hai.
+
+Chalo line by line samajhte hain.
+1. SQLite import
+import sqlite3
+
+
+
+- sqlite3 Python ki built-in library hai.
+- Isse hum database ke saath interact kar sakte hain.
+2. Database connection
+conn = sqlite3.connect("mydb.db")
+
+
+
+- mydb.db naam ka database open karta hai.
+- Agar database exist nahi karta, toh automatically create ho jayega.
+- conn = database connection.
+3. Cursor create karna
+cursor = conn.cursor()
+
+
+
+- Cursor ka use SQL queries execute karne ke liye hota hai.
+- Matlab database ko commands dene ke liye.
+4. Table create karna
+cursor.execute("""
+CREATE TABLE IF NOT EXISTS users (    
+  id INTEGER PRIMARY KEY,    
+  name TEXT,    
+  age INTEGER)
+""")
+
+
+
+Yahan hum users naam ki table bana rahe hain.
+Column	Meaning
+id	User ki unique ID
+name	User ka naam
+age	User ki age
+
+IF NOT EXISTS: Agar table already exist karti hai toh dobara create nahi karega.
+5. Commit
+conn.commit()
+
+
+
+Database mein kiye gaye changes permanently save karta hai.
+6. Close connection
+conn.close()
+
+
+
+Database connection close kar deta hai.

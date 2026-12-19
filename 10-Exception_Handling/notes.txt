@@ -1,0 +1,10 @@
+Exception Handling in FastAPI
+Meaning: Jab application mein koi error aata hai, toh usko properly handle karna Exception Handling kehlata hai.
+
+FastAPI mein hum HTTPException use karte hain.
+
+---------------
+code :
+
+Request      ->	Provides information about the incoming HTTP request.
+JSONResponse ->	Sends a custom JSON response with a specific status code.

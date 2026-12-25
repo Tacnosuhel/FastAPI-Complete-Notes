@@ -15,7 +15,7 @@ def get_news(page:int=1,limit:int=5):
     title.append(iteam.text)
 
   # pagination logic
-  start=(page -1)*limit
+  start=(page - 1)*limit
   end=start+limit
 
 
